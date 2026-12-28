@@ -48,7 +48,7 @@ export const experience = [
   [
     "VIHI IT Solutions · Dec 2025 – June 2026",
     "Intern Software Engineer",
-    "I implemented role-based access controls for the HR management system and employee time tracking, working with the team to connect internal HR workflows across the frontend and backend.",
+    "I worked on a restaurant point-of-sale (POS) system and designed a customizable portfolio that people can adapt to showcase their own work.",
   ],
   [
     "From 2023 · Freelance",

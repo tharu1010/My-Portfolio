@@ -13,6 +13,8 @@ const problems = [
   "Manual scoring slows down feedback for learners.",
   "A single star rating can hide poor punctuality or unreliable reviews.",
   "Separate services need a consistent way to process requests.",
+  "Restaurant staff need to keep track of each table’s order at the point of sale.",
+  "People with different backgrounds need a way to showcase their work without designing a new site each time.",
 ];
 export default async function Case({
   params,
@@ -34,7 +36,7 @@ export default async function Case({
           <div>
             <h3>Problem</h3>
             <p>{problems[i]}</p>
-            <h3>Solution</h3>
+            <h3>{i >= 8 ? "My contribution" : "Solution"}</h3>
             <p>{solutions[i]}</p>
             <h3>Features</h3>
             <p>{features.replaceAll("|", " · ")}</p>

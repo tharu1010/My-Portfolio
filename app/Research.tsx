@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { metrics, pipeline, publications } from "../data/research";
+import { researchTitle, researchRepo } from "../data/projects";
 import { weda } from "../data/profile";
 export default function Research() {
   const [step, set] = useState(3),
@@ -24,8 +25,11 @@ export default function Research() {
   return (
     <section id="Research">
       <small>04 / Research lab · 2026</small>
-      <h2>Weda.lk</h2>
-      <p>AI/ML-driven maintenance service provider matching for Sri Lanka</p>
+      <h2>{researchTitle}</h2>
+      <p>
+        Weda.lk connects households in Sri Lanka with maintenance service
+        providers.
+      </p>
       <div className="lab panel">
         <div className="row stats" ref={ref}>
           {metrics.map(([n, label], i) => (
@@ -81,6 +85,9 @@ export default function Research() {
         </div>
       </div>
       <div className="row">
+        <a className="btn" href={researchRepo}>
+          GitHub repository ↗
+        </a>
         {["Research portfolio", "Documents", "Presentations"].map((s, i) => (
           <a
             className="btn"

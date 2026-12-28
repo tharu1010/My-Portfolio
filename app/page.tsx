@@ -352,9 +352,10 @@ export default function Page() {
               <p>
                 My full-stack projects have taken me from building online stores
                 with Java and MySQL to working with React, Node.js and Spring
-                Boot. As an Intern Software Engineer at VIHI IT Solutions, I
-                worked on employee time tracking and rules for who could access
-                different parts of an HR system.
+                Boot. During my software engineering internship at VIHI IT
+                Solutions, I worked on a restaurant POS system. I also designed
+                a portfolio template so people could introduce themselves and
+                showcase their projects without starting from a blank page.
               </p>
               <p>
                 My interest in natural language processing started with a

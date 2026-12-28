@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Network, Server } from "lucide-react";
+import { ArrowUpRight, Server, Utensils, UserRound } from "lucide-react";
 import { base, github, weda } from "../data/profile";
 import { projects } from "../data/projects";
 export function Preview({ i }: { i: number }) {
@@ -9,7 +9,7 @@ export function Preview({ i }: { i: number }) {
   return (
     <div className="art" style={{ "--accent": color } as React.CSSProperties}>
       <div className="window">
-        <div>● ● ●　 {title}</div>
+        <div>● ● ●　 {i === 6 ? "Weda.lk" : title}</div>
         {i <= 6 ? (
           <Image
             src={base + "/project" + i + ".webp"}
@@ -21,9 +21,23 @@ export function Preview({ i }: { i: number }) {
           />
         ) : (
           <div className="concept">
-            {i === 6 ? <Network /> : <Server />}
-            {title}
-            <span>{i === 6 ? "Request → 20 → 10 → 5" : "API → Services"}</span>
+            {i === 8 ? (
+              <>
+                <Utensils />
+                Table 04<span>2 items · Review order →</span>
+              </>
+            ) : i === 9 ? (
+              <>
+                <UserRound />
+                Your name<span>About　 Projects　 Contact</span>
+              </>
+            ) : (
+              <>
+                <Server />
+                {title}
+                <span>API → Services</span>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -38,22 +52,24 @@ export default function Work() {
       <small>03 / Portfolio</small>
       <h2>Selected projects</h2>
       <div className="row filters">
-        {["All", "Full stack", "Frontend", "AI / ML"].map((f) => (
+        {["All", "Full stack", "Frontend", "AI / ML", "Internship"].map((f) => (
           <button aria-pressed={filter === f} key={f} onClick={() => set(f)}>
             {f}
           </button>
         ))}
       </div>
       <div className="work grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {[6, 0, 1, 2, 3, 4, 5, ...projects.slice(7).map((_, i) => 7 + i)]
+        {[6, 8, 9, 0, 1, 2, 3, 4, 5, 7]
           .filter(
             (i) =>
               filter === "All" ||
-              (filter === "AI / ML"
-                ? [0, 6].includes(i)
-                : filter === "Frontend"
-                  ? [4, 5].includes(i)
-                  : i < 4 || i > 6),
+              (filter === "Internship"
+                ? [8, 9].includes(i)
+                : filter === "AI / ML"
+                  ? [0, 6].includes(i)
+                  : filter === "Frontend"
+                    ? [4, 5, 9].includes(i)
+                    : i < 4 || i === 7),
           )
           .map((i) => {
             const [title, , stack] = projects[i];
@@ -77,18 +93,21 @@ export default function Work() {
   );
 }
 export function Repo({ i }: { i: number }) {
-  let path = projects[i][1];
+  const path = projects[i][1];
+  if (!path) return <p>Private company project · Concept illustration</p>;
   return (
     <div className="row">
       <a
         className="btn primary"
         href={
-          path.includes("/")
-            ? "https://github.com/" + path
-            : github + "/" + path
+          path.startsWith("https://")
+            ? path
+            : path.includes("/")
+              ? "https://github.com/" + path
+              : github + "/" + path
         }
       >
-        GitHub {i === 6 ? "· Research site" : ""} <ArrowUpRight />
+        GitHub repository <ArrowUpRight />
       </a>
       {i === 6 && (
         <a className="btn" href={weda}>

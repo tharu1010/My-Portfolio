@@ -1,4 +1,7 @@
-﻿export const projects = [
+export const researchTitle =
+  "AI/ML Driven Maintenance Service Provider Platform";
+export const researchRepo = "https://github.com/IT22371836/RP26-IT-072";
+export const projects = [
   [
     "OrderRush",
     "IT22371836/Food-Delivery-Management-System",
@@ -48,10 +51,10 @@
     "#62dfc2",
   ],
   [
-    "Weda.lk",
-    "weda-research-portfolio",
+    researchTitle,
+    researchRepo,
     "Machine learning · NLP · Bi-LSTM",
-    "An intelligent matching platform for maintenance services in Sri Lanka.",
+    "Weda.lk is an intelligent matching platform for maintenance services in Sri Lanka.",
     "Contextual matching|Credibility checks|Explainable rankings",
     "#987aff",
   ],
@@ -63,6 +66,23 @@
     "Student service|Course service|API gateway",
     "#38bdf8",
   ],
+
+  [
+    "Restaurant POS",
+    null,
+    "VIHI IT Solutions · JavaScript",
+    "A point-of-sale system for restaurant staff.",
+    "Restaurant orders|Point-of-sale workflow",
+    "#c5748a",
+  ],
+  [
+    "Customizable Portfolio",
+    null,
+    "VIHI IT Solutions · Portfolio design",
+    "A reusable personal portfolio design that anyone can tailor to their own profile and work.",
+    "Personal profile|Project showcase|Customizable content",
+    "#739795",
+  ],
 ] as const;
 export const solutions = [
   "An order dashboard brings the delivery status and restaurant workflow together. Power BI reports let staff review performance across orders.",
@@ -73,4 +93,6 @@ export const solutions = [
   "The React interface presents questions and calculates the result automatically once the quiz is complete.",
   "The framework narrows the provider pool using hybrid recommendations, context and review credibility. Independent skill checks add another source of evidence.",
   "The gateway routes requests to separate FastAPI services, each with its own models for student or course information.",
+  "I worked on the restaurant POS system during my software engineering internship at VIHI IT Solutions. The concept illustrates how staff can review an order before checkout.",
+  "I designed a reusable layout that lets people replace sample content with their own introduction, project details and contact information.",
 ];
