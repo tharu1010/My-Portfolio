@@ -1,4 +1,4 @@
-@import "tailwindcss" source("./");
+﻿@import "tailwindcss" source("./");
 :root {
   --wine: #901735;
   --edge: #36252922;
@@ -64,7 +64,7 @@ header {
 nav {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.65fr repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 5px;
   text-align: center;
 }
@@ -75,9 +75,7 @@ nav a {
   font-size: 14px;
   font-weight: 600;
 }
-nav a:nth-child(4) {
-  grid-column: 5;
-}
+
 nav i {
   position: absolute;
   inset: 0;
@@ -91,23 +89,17 @@ header a:hover,
   color: #ffd4e0;
 }
 .logo {
-  position: absolute;
-  left: 40%;
-  translate: -50%;
-  gap: 8px;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  flex: none;
+  justify-content: center;
+  background: #fffcf8;
+  border-radius: 40px;
+  width: 79px;
+  height: 46px;
+  margin-right: 18px;
 }
-.logo span {
-  border-radius: 100%;
-  background: linear-gradient(140deg, #ce3559, #770824);
-  font: italic 700 23px Georgia;
-  color: white;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+.logo img {
+  width: 58px;
+  height: auto;
 }
 header .btn,
 .menu {
@@ -456,7 +448,6 @@ h3 {
   margin-top: 0;
 }
 .bio .row,
-.paper a,
 #Contact a:first-of-type {
   color: var(--wine);
 }
@@ -526,17 +517,6 @@ button[aria-pressed="true"] {
   border-color: var(--wine);
   color: white;
 }
-.project {
-  padding: 13px;
-  display: block;
-}
-.project h3,
-.project p {
-  margin: 12px;
-}
-.project p {
-  font-size: 14px;
-}
 .art {
   position: relative;
   overflow: hidden;
@@ -600,62 +580,6 @@ button[aria-pressed="true"] {
 .case .columns {
   align-items: center;
 }
-.lab {
-  padding: 32px;
-  margin: 24px 0;
-  background: radial-gradient(ellipse at 15% 5%, #46262f, #221e20 64%);
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--edge);
-  margin-bottom: 30px;
-}
-.stats strong {
-  display: block;
-  font-size: clamp(30px, 3vw, 44px);
-  color: #ffb8cc;
-  margin-bottom: 8px;
-}
-.stats div:nth-child(even) strong {
-  color: #ffede4;
-}
-.lab button {
-  display: block;
-  text-align: left;
-  width: 100%;
-  border: 1px solid var(--edge);
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin-top: 7px;
-  font-size: 14px;
-}
-.lab button:hover {
-  border-color: #efbbcb;
-}
-.bar {
-  margin-top: 25px;
-  font-size: 14px;
-}
-.bar b {
-  float: right;
-}
-.bar div {
-  height: 7px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #aa2b4e, #f9a9bf);
-  margin-top: 10px;
-  transform-origin: left;
-}
-.paper h3 {
-  font-size: 18px;
-}
-.paper a {
-  display: block;
-  margin-top: 15px;
-  font-size: 14px;
-}
 .skill svg {
   height: 31px;
   width: 31px;
@@ -702,19 +626,8 @@ section:not(#Home) {
 .bio img {
   background: linear-gradient(140deg, #b1264a, #570918);
 }
-.window,
-.lab {
+.window {
   color: white;
-}
-.lab p,
-.lab .row {
-  color: #eddee3;
-}
-.lab button:hover {
-  color: #ffd2da;
-}
-.lab button[aria-pressed="true"] {
-  border-color: #f7b8cc;
 }
 .panel h3 svg {
   flex-shrink: 0;
@@ -742,8 +655,7 @@ h1,
 .orbit,
 .note,
 .location,
-.actions,
-.project {
+.actions {
   animation: shade 0.78s ease-out backwards;
 }
 h1 {
@@ -758,11 +670,6 @@ h1 {
 }
 .actions {
   animation-delay: 0.36s;
-}
-@media (min-width: 1051px) {
-  .logo {
-    left: 44.8%;
-  }
 }
 @media (max-width: 1050px) {
   header {
@@ -839,12 +746,12 @@ h1 {
     padding: 9px 14px;
   }
   .logo {
-    font-size: 18px;
+    width: 60px;
+    height: 36px;
+    margin-right: 4px;
   }
-  .logo span {
-    width: 31px;
-    height: 31px;
-    font-size: 19px;
+  .logo img {
+    width: 45px;
   }
   header .btn {
     padding: 8px 11px;
@@ -955,11 +862,7 @@ h1 {
     object-position: 50% 27%;
     height: 310px;
   }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    font-size: 13px;
-  }
+
   .panel {
     padding: 18px;
   }
@@ -1099,5 +1002,167 @@ footer .btn:hover {
 @media (prefers-reduced-motion: reduce) {
   .roleTitle {
     animation: none;
+  }
+}
+.uni {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 700;
+}
+section#Projects {
+  padding: 0;
+}
+section#Projects::after {
+  content: "";
+  display: block;
+  height: var(--travel, 0px);
+}
+.shelf {
+  position: sticky;
+  top: 92px;
+  padding: 34px 0;
+}
+.galleryHead,
+.controls,
+.galleryDots,
+.rail {
+  display: flex;
+  align-items: center;
+}
+.galleryHead {
+  justify-content: space-between;
+}
+.controls {
+  gap: 9px;
+}
+.controls span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+.controls button {
+  border-radius: 50%;
+  background: var(--wine);
+  color: white;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+.controls button:disabled {
+  background: #e4dbd9;
+  color: #6a5c5d;
+  cursor: default;
+}
+.rail {
+  --card: min(36%, 440px, 49vh);
+  align-items: stretch;
+  gap: 18px;
+  padding: 20px calc((100% - var(--card)) / 2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  position: relative;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+}
+.rail .project {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  display: block;
+  padding: 12px;
+  transform: perspective(1050px) rotateY(var(--angle, 0deg))
+    scale(calc(1 - 0.075 * var(--depth, 0)));
+  box-shadow: 0 6px 17px #3814240a;
+}
+.project h3,
+.project p {
+  margin: 12px 6px 6px;
+}
+.project h3 {
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+.project p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.galleryDots {
+  justify-content: center;
+  gap: 4px;
+}
+.galleryDots button {
+  padding: 10px 4px;
+}
+.galleryDots button:before {
+  content: "";
+  background: #d5c7c9;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  transition: width 0.35s;
+}
+.galleryDots button[aria-current]:before {
+  background: var(--wine);
+  width: 32px;
+}
+.shelf .filters {
+  margin-bottom: 4px;
+}
+@media (min-width: 1060px) and (min-height: 720px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rail {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+  .shelf {
+    min-height: calc(100svh - 92px);
+    padding-top: clamp(16px, 4vh, 58px);
+  }
+}
+@media (max-width: 1059px), (max-height: 719px) {
+  .rail {
+    --card: min(55%, 405px);
+  }
+  .shelf {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .rail {
+    --card: min(87%, 375px);
+    gap: 8px;
+  }
+  .controls span {
+    display: none;
+  }
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+  .controls svg {
+    width: 18px;
+  }
+  .galleryHead h2 {
+    font-size: clamp(20px, 5.7vw, 27px);
+  }
+  .shelf .filters {
+    gap: 5px;
+  }
+  .shelf .filters button {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  .rail .project {
+    padding: 9px;
   }
 }

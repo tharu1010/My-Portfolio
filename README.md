@@ -15,7 +15,6 @@ For Vercel, import the source branch, use the Next.js preset, leave NEXT_PUBLIC_
 ## Editing
 
 - data/profile.ts holds profile links, skills, timeline, memberships and credentials. The internship dates and downloadable CV follow Mihiri_Tharushika_Modern_CV (1).pdf.
-- data/projects.ts supplies the project list. Keep existing indexes stable for URLs and image names. Add matching case descriptions in app/projects/[id]/page.tsx and preview art in app/Work.tsx.
-- data/research.ts contains publications and evaluation data from the ICCMM final paper. The Research Square entry is a preprint. IEEE co-authorship is listed with the conference program pending a proceedings record.
-- app/page.tsx contains the introduction and biography. app/Research.tsx renders the research dashboard. app/style.css controls theme and typography.
+- data/projects.ts supplies the project list. Keep projectIds stable for URLs and image names. Add matching case descriptions in app/projects/[id]/page.tsx and preview art in app/Work.tsx.
+- app/page.tsx contains the introduction and biography. app/Work.tsx renders the project carousel. app/style.css controls theme and typography.
 - public/mihiri-suit.webp is a transparent cutout of the supplied suit portrait with AI-assisted background removal. Weda.lk shows the research website. Other project previews are labeled concepts. Credential dialogs reference the CV because matching certificate originals were unavailable.

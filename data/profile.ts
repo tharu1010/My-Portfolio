@@ -5,8 +5,7 @@ export const base = process.env.NEXT_PUBLIC_BASE_PATH || "",
   github = "https://github.com/tharu1010",
   linkedin = "https://linkedin.com/in/mihiri-tharushika-8b266a322",
   mail = "mihiritharushika030@gmail.com",
-  cv = base + "/Mihiri-Tharushika-CV.pdf",
-  weda = "https://weda-research-portfolio.vercel.app/";
+  cv = base + "/Mihiri-Tharushika-CV.pdf";
 export const skills = [
   ["Programming", "Java, JavaScript, C, C++, PHP"],
   ["Frontend", "React, HTML, CSS, Tailwind CSS"],
@@ -41,6 +40,11 @@ export const education = [
 ];
 export const experience = [
   [
+    "UniHub.lk · Present",
+    "Social Media Handler",
+    "I manage the social media accounts for UniHub.lk.",
+  ],
+  [
     "2026 · Weda.lk",
     "Undergraduate Researcher",
     "I built the review intelligence component for a team project matching Sri Lankan households with maintenance providers.",
@@ -59,5 +63,4 @@ export const experience = [
 export const certificates = [
   ["Prompt Engineer", "DataCamp"],
   ["React for Beginners", "Frontend development"],
-  ["ICCMM 2026", "Research presentation · University of Colombo"],
 ];

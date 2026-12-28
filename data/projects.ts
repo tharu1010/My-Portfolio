@@ -1,6 +1,8 @@
 export const researchTitle =
   "AI/ML Driven Maintenance Service Provider Platform";
 export const researchRepo = "https://github.com/IT22371836/RP26-IT-072";
+// Preserve public case-study paths after retiring project 7.
+export const projectIds = [0, 1, 2, 3, 4, 5, 6, 8, 9] as const;
 export const projects = [
   [
     "OrderRush",
@@ -58,14 +60,6 @@ export const projects = [
     "Contextual matching|Credibility checks|Explainable rankings",
     "#987aff",
   ],
-  [
-    "Campus Services",
-    "microservices-fastapi",
-    "Python · FastAPI",
-    "A gateway connects separate student and course services.",
-    "Student service|Course service|API gateway",
-    "#38bdf8",
-  ],
 
   [
     "Restaurant POS",
@@ -92,7 +86,7 @@ export const solutions = [
   "A city search requests current conditions from a weather API. The results group temperature with humidity and wind for a quick comparison.",
   "The React interface presents questions and calculates the result automatically once the quiz is complete.",
   "The framework narrows the provider pool using hybrid recommendations, context and review credibility. Independent skill checks add another source of evidence.",
-  "The gateway routes requests to separate FastAPI services, each with its own models for student or course information.",
+
   "I worked on the restaurant POS system during my software engineering internship at VIHI IT Solutions. The concept illustrates how staff can review an order before checkout.",
   "I designed a reusable layout that lets people replace sample content with their own introduction, project details and contact information.",
 ];

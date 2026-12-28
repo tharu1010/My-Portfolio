@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 130 1060 730" role="img" aria-label="MT">
+<defs>
+<linearGradient id="wine" x2=".8" y2="1"><stop stop-color="#460214"/><stop offset=".55" stop-color="#950b2e"/><stop offset="1" stop-color="#29000a"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#a71539"/><stop offset=".55" stop-color="#3c000e"/><stop offset=".75" stop-color="#a81940"/><stop offset="1" stop-color="#34000b"/></linearGradient>
+<linearGradient id="black" x2=".7" y2="1"><stop stop-color="#322e30"/><stop offset=".6" stop-color="#110f10"/><stop offset="1" stop-color="#342f31"/></linearGradient>
+<linearGradient id="ring"><stop stop-color="#be1d45"/><stop offset=".46" stop-color="#180e11"/><stop offset="1" stop-color="#83051f"/></linearGradient>
+</defs>
+<path fill="url(#wine)" d="M565 365Q767 129 991 197L972 211Q767 171 565 365"/>
+<g stroke="#63021c" stroke-width="5" fill="#62021a"><path fill="none" d="M913 284L1006 166L1177 225L1230 339L1146 321L1061 248L913 284M1006 166L1061 248L1177 225L1146 321"/><circle cx="913" cy="284" r="14"/><circle cx="1006" cy="166" r="18"/><circle cx="1061" cy="248" r="15"/><circle cx="1177" cy="225" r="21"/><circle cx="1146" cy="321" r="11"/><circle cx="1230" cy="339" r="12"/></g>
+<path fill="url(#black)" d="M722 743L798 492L846 346L1282 350L1224 411L919 406L828 715Z"/>
+<path fill="url(#m)" d="M415 352H526Q557 377 667 532L846 346L1282 350L1224 411L917 404L641 655Q485 393 415 352Z"/>
+<path fill="url(#black)" d="M778 421L846 346L1282 350L1224 411L917 404Q813 395 778 421"/>
+<path fill="url(#wine)" d="M882 708L962 458Q979 409 1010 409H1086L997 668Z"/>
+<path fill="url(#m)" d="M382 714L478 418L537 513L506 617Q420 662 382 714"/>
+<path fill="none" stroke="#770321" stroke-width="16" d="M502 650L465 680L499 707M558 646L593 676L553 710M548 627L509 728"/>
+<path fill="url(#ring)" d="M405 615C105 844 651 840 1080 646Q1303 543 1249 494C1413 659 280 995 246 766Q235 690 405 615"/>
+<g fill="#67011c"><rect x="1129" y="450" width="44" height="44" rx="5"/><path d="M1186 430h27v27h-27zM1133 509h27v27h-27zM1109 536h15v15h-15z"/></g><path fill="#1c1517" d="M1090 484h26v26h-26z"/></svg>

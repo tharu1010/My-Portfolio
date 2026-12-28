@@ -1,3 +1,4 @@
+﻿import { useScroller } from "./scroll";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -12,11 +13,14 @@ export function setup() {
         allowNestedScroll: true,
       })
     : null;
+  useScroller(lenis);
+  const refresh = () => ScrollTrigger.refresh();
+  window.addEventListener("gallery-resize", refresh);
   lenis?.on("scroll", ScrollTrigger.update);
   const ctx = gsap.context(() => {
     gsap.utils
       .toArray<HTMLElement>(
-        "section:not(#Home) h2,.timeline article,.skill,.focusCards a,.paper,.bio,.lab,footer",
+        "section:not(#Home) h2,.timeline article,.skill,.focusCards a,.bio,footer",
       )
       .forEach((el, i) =>
         gsap.from(el, {
@@ -44,7 +48,7 @@ export function setup() {
     opts = { signal: abort.signal };
   if (desktop) {
     document
-      .querySelectorAll<HTMLElement>(".actions a,.project,.scene")
+      .querySelectorAll<HTMLElement>(".actions a,.scene")
       .forEach((el) => {
         const scene = el.matches(".scene"),
           project = el.matches(".project");
@@ -89,6 +93,8 @@ export function setup() {
   return () => {
     abort.abort();
     ctx.revert();
+    window.removeEventListener("gallery-resize", refresh);
+    useScroller(null);
     lenis?.destroy();
   };
 }

@@ -35,7 +35,7 @@ import {
   certificates,
   exploring,
 } from "../data/profile";
-import Research from "./Research";
+
 import Work from "./Work";
 import "lenis/dist/lenis.css";
 const sections = [
@@ -43,7 +43,7 @@ const sections = [
   "About",
   "Experience",
   "Projects",
-  "Research",
+
   "Skills",
   "Contact",
 ];
@@ -78,7 +78,7 @@ function Contact() {
   const [status, set] = useState("");
   return (
     <section id="Contact">
-      <small>06 / Contact</small>
+      <small>05 / Contact</small>
       <div className="columns">
         <div>
           <h2>Let’s build something.</h2>
@@ -200,7 +200,13 @@ export default function Page() {
         }}
       >
         <a href="#Home" className="logo" onClick={() => toggle(false)}>
-          <span>M</span> Mihiri
+          <Image
+            src={base + "/mt.svg"}
+            width={72}
+            height={50}
+            alt="Mihiri Tharushika home"
+            priority
+          />
         </a>
         <nav className={open ? "open" : ""}>
           {sections.map((s) => (
@@ -303,17 +309,10 @@ export default function Page() {
           <div className="focusCards">
             {[
               "Full-stack development",
-              "AI & ML research",
+              "AI & ML development",
               "Frontend development",
             ].map((title, i) => (
-              <a
-                key={title}
-                href={
-                  i === 1
-                    ? "#Research"
-                    : base + "/projects/" + [1, 6, 4][i] + "/"
-                }
-              >
+              <a key={title} href={base + "/projects/" + [1, 6, 4][i] + "/"}>
                 <h3>
                   {title}
                   <ArrowUpRight />
@@ -386,6 +385,11 @@ export default function Page() {
                   {items.map(([date, title, body]) => (
                     <article key={title} className="panel">
                       <small>{date}</small>
+                      {date.includes("UniHub.lk") && (
+                        <a className="uni" href="https://www.unihub.lk/">
+                          www.unihub.lk ↗
+                        </a>
+                      )}
                       <h3>{title}</h3>
                       <p>{body}</p>
                     </article>
@@ -402,7 +406,7 @@ export default function Page() {
             ))}
           </div>
           <h2>Certifications & achievements</h2>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 gap-4">
             {certificates.map(([title, issuer], i) => (
               <button
                 className="panel"
@@ -431,13 +435,7 @@ export default function Page() {
             <small>{certificates[cert][1]}</small>
             <h3>{certificates[cert][0]}</h3>
             <p>
-              {
-                [
-                  "Prompt engineering course",
-                  "Introductory React course",
-                  "Presented research on trust-aware service provider ranking, 12–14 November 2026.",
-                ][cert]
-              }
+              {["Prompt engineering course", "Introductory React course"][cert]}
             </p>
             <a className="btn" href={cv}>
               View CV record ↗
@@ -445,9 +443,9 @@ export default function Page() {
           </dialog>
         </section>
         <Work />
-        <Research />
+
         <section id="Skills">
-          <small>05 / Skills</small>
+          <small>04 / Skills</small>
           <h2>Technical toolkit</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map(([title, list], i) => {
@@ -492,7 +490,7 @@ export default function Page() {
             <div className="footerLinks">
               <a href="#About">About</a>
               <a href="#Projects">Projects</a>
-              <a href="#Research">Research</a>
+              <a href="#Skills">Skills</a>
               <a href="#Contact">Contact</a>
             </div>
             <a className="btn" href={cv} download>

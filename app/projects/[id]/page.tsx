@@ -1,9 +1,9 @@
 ﻿import { Preview, Repo } from "../../Work";
-import { projects, solutions } from "../../../data/projects";
+import { projects, solutions, projectIds } from "../../../data/projects";
 import { base } from "../../../data/profile";
 import { notFound } from "next/navigation";
 export const generateStaticParams = () =>
-  projects.map((_, i) => ({ id: String(i) }));
+  projectIds.map((id) => ({ id: String(id) }));
 const problems = [
   "Restaurants need to coordinate incoming orders and track deliveries across teams.",
   "Photographers need a place to get feedback and turn it into a learning plan.",
@@ -12,7 +12,7 @@ const problems = [
   "People need a quick way to compare weather conditions before heading out.",
   "Manual scoring slows down feedback for learners.",
   "A single star rating can hide poor punctuality or unreliable reviews.",
-  "Separate services need a consistent way to process requests.",
+
   "Restaurant staff need to keep track of each table’s order at the point of sale.",
   "People with different backgrounds need a way to showcase their work without designing a new site each time.",
 ];
@@ -21,7 +21,8 @@ export default async function Case({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const i = Number((await params).id);
+  const { id } = await params;
+  const i = projectIds.findIndex((n) => String(n) === id);
   if (!projects[i]) notFound();
   const [title, , stack, overview, features] = projects[i];
   return (
@@ -36,7 +37,7 @@ export default async function Case({
           <div>
             <h3>Problem</h3>
             <p>{problems[i]}</p>
-            <h3>{i >= 8 ? "My contribution" : "Solution"}</h3>
+            <h3>{i >= 7 ? "My contribution" : "Solution"}</h3>
             <p>{solutions[i]}</p>
             <h3>Features</h3>
             <p>{features.replaceAll("|", " · ")}</p>

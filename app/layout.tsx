@@ -6,7 +6,7 @@ export const metadata = {
   metadataBase: new URL(site),
   title: "Mihiri Tharushika | Full Stack, DevOps & AI/ML",
   description:
-    "Full-stack software projects, Weda.lk research and publications by Mihiri Tharushika in Matara, Sri Lanka.",
+    "Full-stack software and AI projects by Mihiri Tharushika in Matara, Sri Lanka.",
   openGraph: {
     title: "Mihiri Tharushika · Software engineering, DevOps & AI",
     images: [site + "mihiri-suit.webp"],
