@@ -49,3 +49,5 @@ lighthouse-report.html
 .idea/
 *.swp
 *.swo
+
+dist/

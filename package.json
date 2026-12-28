@@ -1,56 +1,26 @@
 {
-  "name": "mihiri-tharushika-portfolio",
-  "version": "2.0.0",
-  "description": "Modern personal portfolio website of Mihiri Tharushika - Full-Stack Developer",
-  "main": "index.html",
+  "name": "mihiri-portfolio",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "python -m http.server 8000",
-    "dev": "live-server --port=3000 --host=localhost",
-    "build": "echo 'Building optimized version...' && npm run minify-css && npm run minify-js",
-    "minify-css": "echo 'CSS minification would go here'",
-    "minify-js": "echo 'JS minification would go here'",
-    "deploy": "gh-pages -d . --branch gh-pages",
-    "predeploy": "npm run build",
-    "lint": "echo 'Linting would go here'",
-    "test": "echo 'Tests would go here'",
-    "lighthouse": "lighthouse http://localhost:8000 --output html --output-path ./lighthouse-report.html"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
-  "keywords": [
-    "portfolio", 
-    "web-development", 
-    "modern-ui", 
-    "glassmorphism",
-    "responsive-design",
-    "full-stack-developer",
-    "html5", 
-    "css3", 
-    "javascript",
-    "github-pages"
-  ],
-  "author": {
-    "name": "Mihiri Tharushika",
-    "email": "mihiritharushika030@gmail.com",
-    "url": "https://github.com/IT22914200"
-  },
-  "license": "MIT",
-  "homepage": "https://IT22914200.github.io/My-Portfolio-tharu",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/IT22914200/My-Portfolio-tharu.git"
-  },
-  "bugs": {
-    "url": "https://github.com/IT22914200/My-Portfolio-tharu/issues"
-  },
-  "devDependencies": {
-    "gh-pages": "^6.1.1",
-    "live-server": "^1.2.2"
-  },
-  "engines": {
-    "node": ">=16.0.0"
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
 }
