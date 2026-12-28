@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://tharu1010.github.io/My-Portfolio/sitemap.xml
