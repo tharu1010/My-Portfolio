@@ -16,24 +16,26 @@ export function setup() {
   const ctx = gsap.context(() => {
     gsap.utils
       .toArray<HTMLElement>(
-        "section:not(#Home) h2,.timeline article,.skill,footer",
+        "section:not(#Home) h2,.timeline article,.skill,.focusCards a,.paper,.bio,.lab,footer",
       )
       .forEach((el, i) =>
         gsap.from(el, {
-          y: 20,
+          y: 24,
+          ease: "power2.out",
           opacity: 0,
-          delay: el.matches(".skill") ? (i % 4) * 0.06 : 0,
-          duration: 0.52,
+          delay: el.matches(".skill,.focusCards a") ? (i % 4) * 0.06 : 0,
+          duration: 0.82,
           scrollTrigger: { trigger: el, start: "top 98%", once: true },
         }),
       );
     if (desktop)
-      gsap.to(".scene img", {
-        yPercent: 8,
+      gsap.to(".intro", {
+        opacity: 0,
+        yPercent: 12,
         scrollTrigger: {
           trigger: "#Home",
           start: "top top",
-          end: "bottom top",
+          end: "48% top",
           scrub: true,
         },
       });

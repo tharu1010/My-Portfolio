@@ -9,7 +9,7 @@ export const metadata = {
     "Full-stack software projects, Weda.lk research and publications by Mihiri Tharushika in Sri Lanka.",
   openGraph: {
     title: "Mihiri Tharushika · Software engineering & AI",
-    images: [site + "portrait.webp"],
+    images: [site + "mihiri-suit.webp"],
   },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               name: "Mihiri Tharushika",
               url: site,
               sameAs: [github, linkedin],
-              image: site + "portrait.webp",
+              image: site + "mihiri-suit.webp",
             }),
           }}
         />

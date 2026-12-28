@@ -4,14 +4,12 @@ import Image from "next/image";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
-  ArrowDown,
   Download,
   Menu,
   X,
   Atom,
   BrainCircuit,
   CodeXml,
-  Cloud,
   Database,
   Monitor,
   Server,
@@ -22,10 +20,6 @@ import {
   ArrowUp,
   GraduationCap,
   BriefcaseBusiness,
-  UserRound,
-  Layers,
-  Mouse,
-  Terminal,
   Send,
   ChevronRight,
 } from "lucide-react";
@@ -53,11 +47,7 @@ const sections = [
   "Skills",
   "Contact",
 ];
-const roles = [
-  "Software Engineer",
-  "AI/ML Researcher",
-  "Aspiring DevOps Engineer",
-];
+
 function Contact() {
   const [status, set] = useState("");
   return (
@@ -144,7 +134,6 @@ function Social() {
 export default function Page() {
   const [open, toggle] = useState(false),
     [active, mark] = useState("Home"),
-    [role, set] = useState(0),
     [cert, select] = useState(0),
     dialog = useRef<HTMLDialogElement>(null);
   const reduced = useReducedMotion();
@@ -165,9 +154,7 @@ export default function Page() {
     addEventListener("scroll", update, { passive: true });
     let destroy = () => {},
       disposed = false;
-    const timer = reduced
-      ? 0
-      : window.setInterval(() => set((r) => (r + 1) % roles.length), 3200);
+
     if (!reduced)
       import("./effects").then((m) => {
         if (!disposed) destroy = m.setup();
@@ -175,7 +162,7 @@ export default function Page() {
     return () => {
       disposed = true;
       destroy();
-      clearInterval(timer);
+
       removeEventListener("scroll", update);
     };
   }, [reduced]);
@@ -187,8 +174,7 @@ export default function Page() {
         }}
       >
         <a href="#Home" className="logo" onClick={() => toggle(false)}>
-          <Terminal />
-          Mihiri<span>.dev</span>
+          <span>M</span> Mihiri
         </a>
         <nav className={open ? "open" : ""}>
           {sections.map((s) => (
@@ -223,72 +209,112 @@ export default function Page() {
       </header>
       <main>
         <section id="Home">
+          <div className="intro">
+            <span className="hello">
+              Hello!
+              <svg aria-hidden="true" viewBox="0 0 40 40">
+                <path d="M5 20 Q7 13 7 4 M13 23 L27 7 M19 31 L36 25" />
+              </svg>
+            </span>
+            <h1>
+              I’m <span>Mihiri Tharushika,</span>
+              <br />
+              Software Engineer
+            </h1>
+          </div>
           <div className="hero">
-            <div className="intro">
-              <div className="hello">
-                <i /> Hello, I’m
-              </div>
-              <h1>
-                Mihiri
-                <br />
-                <span>Tharushika</span>
-              </h1>
-              <div className="role">
-                <CodeXml />
-                <motion.span
-                  key={role}
-                  initial={role && !reduced ? { opacity: 0, y: 6 } : false}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  {roles[role]}
-                </motion.span>
-              </div>
+            <aside className="note">
+              <b aria-hidden="true">“</b>
               <p>
-                I build intelligent, scalable, and user-focused digital
-                solutions while exploring the intersection of software
-                engineering, artificial intelligence, and cloud technologies.
+                I build full-stack applications and research how AI can help
+                people make better decisions.
               </p>
-              <div className="row actions">
-                <a className="btn primary" href="#Projects">
-                  View My Work <ArrowUpRight />
-                </a>
-                <a className="btn" href={cv} download>
-                  <Download /> Download CV
-                </a>
-              </div>
               <div className="row social">
                 <Social />
               </div>
-            </div>
+            </aside>
             <div className="scene">
+              <div className="orbit" />
               <Image
                 priority
-                width={1050}
-                height={1050}
-                src={base + "/portrait.webp"}
-                alt="Mihiri Tharushika"
+                width={920}
+                height={1227}
+                src={base + "/mihiri-suit.webp"}
+                alt="Mihiri Tharushika in a brown suit"
               />
-              <div className="orbit">
-                {[Atom, BrainCircuit, Cloud].map((Icon, i) => (
-                  <div key={i}>
-                    <Icon />
-                  </div>
-                ))}
+              <svg className="spark" viewBox="0 0 82 88" aria-hidden="true">
+                <path d="M33 4Q31 34 6 39Q31 42 33 72Q38 43 60 40Q37 36 33 4ZM62 5Q61 18 52 21Q61 23 62 36Q65 23 74 21Q64 18 62 5Z" />
+              </svg>
+              <svg className="swirl" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M6 5C0 51 51 62 55 33C58 13 11 27 37 60Q58 83 105 66M91 58L108 65L96 81" />
+              </svg>
+              <div className="row actions">
+                <a className="btn primary" href="#Projects">
+                  Portfolio <ArrowUpRight />
+                </a>
+                <a className="btn" href="#Contact">
+                  Hire Me
+                </a>
               </div>
             </div>
+            <aside className="location">
+              <MapPin />
+              <strong>Sri Lanka</strong>
+              <p>Based in Makandura</p>
+              <a href={cv} download>
+                Download CV <Download />
+              </a>
+            </aside>
           </div>
-          <a className="scroll" href="#About">
-            <Mouse /> Scroll to explore <ArrowDown />
-          </a>
         </section>
+        <div className="focus">
+          <div className="focusTop">
+            <h2>
+              What I <span>do</span>
+            </h2>
+            <p>From the interface to the models behind it.</p>
+          </div>
+          <div className="focusCards">
+            {[
+              "Full-stack development",
+              "AI & ML research",
+              "Frontend development",
+            ].map((title, i) => (
+              <a
+                key={title}
+                href={
+                  i === 1
+                    ? "#Research"
+                    : base + "/projects/" + [1, 6, 4][i] + "/"
+                }
+              >
+                <h3>
+                  {title}
+                  <ArrowUpRight />
+                </h3>
+                <div>
+                  <Image
+                    src={base + "/project" + [1, 6, 4][i] + ".webp"}
+                    alt=""
+                    width={623}
+                    height={414}
+                  />
+                  <small>
+                    {i === 1 ? "Weda.lk research site" : "Concept preview"}
+                  </small>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
         <section id="About">
           <small>01 / About me</small>
           <div className="bio">
             <Image
-              src={base + "/about.webp"}
-              width={690}
-              height={915}
-              alt="Mihiri in a navy blazer"
+              src={base + "/mihiri-suit.webp"}
+              width={920}
+              height={1227}
+              alt="Mihiri Tharushika"
             />
             <article>
               <h2>Behind the code</h2>
@@ -300,8 +326,9 @@ export default function Page() {
               <p>
                 My full-stack projects have taken me from building online stores
                 with Java and MySQL to working with React, Node.js and Spring
-                Boot. At VIHI IT Solutions, I worked on employee time tracking
-                and rules for who could access different parts of an HR system.
+                Boot. As a Software Engineer Intern at VIHI IT Solutions, I
+                worked on employee time tracking and rules for who could access
+                different parts of an HR system.
               </p>
               <p>
                 My interest in natural language processing started with a

@@ -47,8 +47,8 @@ export const experience = [
   ],
   [
     "VIHI IT Solutions",
-    "HR management system",
-    "I implemented role-based access controls and employee time tracking, working with the team to connect internal HR workflows across the frontend and backend.",
+    "Software Engineer Intern",
+    "I implemented role-based access controls for the HR management system and employee time tracking, working with the team to connect internal HR workflows across the frontend and backend.",
   ],
   [
     "From 2023 · Freelance",
