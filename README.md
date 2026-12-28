@@ -16,5 +16,5 @@ For Vercel, import the source branch, use the Next.js preset, leave NEXT_PUBLIC_
 
 - data/profile.ts holds profile links, skills, timeline, memberships and credentials. The internship dates and downloadable CV follow Mihiri_Tharushika_Modern_CV (1).pdf.
 - data/projects.ts supplies the project list. Keep projectIds stable for URLs and image names. Add matching case descriptions in app/projects/[id]/page.tsx and preview art in app/Work.tsx.
-- app/page.tsx contains the introduction and biography. app/Work.tsx renders the project carousel. app/style.css controls theme and typography.
+- app/page.tsx contains the introduction and biography. app/Work.tsx renders the rotating gallery. The numbered cover WebP files are generated illustrations. Auto-play pauses on hover or keyboard focus and respects reduced motion. app/style.css controls theme and typography.
 - public/mihiri-suit.webp is a transparent cutout of the supplied suit portrait with AI-assisted background removal. Weda.lk shows the research website. Other project previews are labeled concepts. Credential dialogs reference the CV because matching certificate originals were unavailable.

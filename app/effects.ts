@@ -1,5 +1,4 @@
-﻿import { useScroller } from "./scroll";
-import gsap from "gsap";
+﻿import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { Vector3, Euler } from "three";
@@ -13,9 +12,6 @@ export function setup() {
         allowNestedScroll: true,
       })
     : null;
-  useScroller(lenis);
-  const refresh = () => ScrollTrigger.refresh();
-  window.addEventListener("gallery-resize", refresh);
   lenis?.on("scroll", ScrollTrigger.update);
   const ctx = gsap.context(() => {
     gsap.utils
@@ -93,8 +89,7 @@ export function setup() {
   return () => {
     abort.abort();
     ctx.revert();
-    window.removeEventListener("gallery-resize", refresh);
-    useScroller(null);
+
     lenis?.destroy();
   };
 }

@@ -1,9 +1,12 @@
 ﻿"use client";
 import { useState, useEffect, useRef } from "react";
-import { moveTo } from "./scroll";
+import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
   ArrowUpRight,
+  Plus,
+  Pause,
+  Play,
   ArrowLeft,
   ArrowRight,
   Utensils,
@@ -53,185 +56,312 @@ const groups: Record<string, number[]> = {
   "AI / ML": [6, 0],
   Internship: [7, 8],
 };
-export default function Work() {
-  const [filter, setFilter] = useState("All");
+const wrap = (n: number, length: number) => ((n % length) + length) % length;
+
+function Wheel({ items }: { items: number[] }) {
+  const rail = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
-  const items = groups[filter];
-  const section = useRef<HTMLElement>(null),
-    rail = useRef<HTMLDivElement>(null);
-  const go = useRef<(n: number) => void>(() => {});
+  const [paused, pause] = useState(false);
+  const reduced = useReducedMotion();
+  const stop = useRef(false);
+  stop.current = paused;
+  const go = useRef<(index: number) => void>(() => {});
+  const suppressClick = useRef(false);
+  const looping = items.length === projects.length;
   useEffect(() => {
-    const el = rail.current!,
-      outer = section.current!;
-    const cards = Array.from(el.querySelectorAll<HTMLElement>(".project"));
-    const desktop = matchMedia(
-      "(min-width: 1060px) and (min-height: 720px) and (pointer: fine) and (prefers-reduced-motion:no-preference)",
-    );
-    const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-    let step = 1,
-      travel = 0;
-    function paint() {
-      const position = el.scrollLeft / step;
-      setCurrent(Math.round(position));
+    const el = rail.current!;
+    const cards = Array.from(el.querySelectorAll<HTMLAnchorElement>("a"));
+    const count = cards.length;
+    let position = 0,
+      target: number | null = null,
+      frame = 0,
+      previous = 0,
+      visible = false,
+      hover = false,
+      focused = false;
+    let drag: { id: number; x: number; start: number } | null = null;
+    let radius = 0,
+      step = 0,
+      width = 0,
+      hold = 0,
+      active = -1;
+    const clamp = (p: number) =>
+      looping ? p : Math.max(0, Math.min(count - 1, p));
+    function draw() {
+      const nearest = wrap(Math.round(position), count);
+      if (nearest !== active) {
+        active = nearest;
+        setCurrent(nearest);
+      }
       cards.forEach((card, i) => {
-        const distance = Math.max(-2, Math.min(2, i - position));
-        card.style.setProperty(
-          "--angle",
-          reduced.matches ? "0deg" : -distance * 20 + "deg",
+        const distance = looping
+          ? wrap(i - position + count / 2, count) - count / 2
+          : i - position;
+        const angle = distance * step;
+        const opacity = Math.max(
+          0,
+          Math.min(
+            1,
+            (Math.PI / 2 - Math.abs(angle)) * 5,
+            looping ? (count / 2 - Math.abs(distance)) * 3 : 1,
+          ),
         );
-        card.style.setProperty("--depth", String(Math.abs(distance)));
+        card.style.transform =
+          "translate(-50%, -50%) translateZ(" +
+          -radius +
+          "px) rotateY(" +
+          angle +
+          "rad) translateZ(" +
+          radius +
+          "px)";
+        card.style.opacity = String(opacity);
+        card.style.pointerEvents = opacity > 0.25 ? "auto" : "none";
+        card.style.zIndex = String(100 - Math.round(Math.abs(distance) * 10));
       });
     }
-    function sync() {
-      if (!desktop.matches) return;
-      const progress = Math.min(
-        1,
-        Math.max(0, (92 - outer.getBoundingClientRect().top) / travel),
-      );
-      el.scrollLeft = progress * (cards.length - 1) * step;
-      paint();
+    function resize() {
+      const w = el.clientWidth;
+      width = Math.min(w * (w < 650 ? 0.56 : w < 980 ? 0.29 : 0.18), 316);
+      radius = w * (w < 650 ? 0.92 : w < 980 ? 0.71 : 0.59);
+      step = 2 * Math.atan((width * 0.54) / radius);
+      el.style.setProperty("--card-width", width + "px");
+      el.style.perspective = w * 3 + "px";
+      draw();
     }
-    function measure() {
-      step = cards[1].offsetLeft - cards[0].offsetLeft;
-      travel = (cards.length - 1) * Math.min(innerHeight * 0.48, 400);
-      outer.style.setProperty(
-        "--travel",
-        desktop.matches ? travel + "px" : "0px",
-      );
-      el.scrollLeft = 0;
-      sync();
-      paint();
+    function start() {
+      if (!frame && visible) frame = requestAnimationFrame(tick);
     }
-    go.current = (n) => {
-      const index = Math.min(cards.length - 1, Math.max(0, n));
-      const behavior = reduced.matches ? "instant" : "smooth";
-      if (desktop.matches)
-        moveTo(
-          scrollY +
-            outer.getBoundingClientRect().top -
-            92 +
-            (travel * index) / (cards.length - 1),
-        );
-      else el.scrollTo({ left: step * index, behavior });
+    function tick(now: number) {
+      frame = 0;
+      const dt = Math.min(50, now - previous) / 1000;
+      previous = now;
+      if (target !== null) {
+        position += (target - position) * (1 - Math.exp(-dt * 11));
+        if (Math.abs(position - target) < 0.002) {
+          position = target;
+          target = null;
+        }
+      } else if (
+        !looping ||
+        stop.current ||
+        reduced ||
+        hover ||
+        focused ||
+        drag
+      )
+        return;
+      else if (now > hold) position += dt * 0.43;
+      draw();
+      start();
+    }
+    go.current = (index) => {
+      const delta = looping
+        ? wrap(index - position + count / 2, count) - count / 2
+        : index - position;
+      target = clamp(position + delta);
+      hold = performance.now() + 2100;
+      if (reduced) {
+        position = target;
+        target = null;
+        draw();
+      }
+      start();
     };
-    measure();
-    window.dispatchEvent(new Event("gallery-resize"));
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", measure);
-    desktop.addEventListener("change", measure);
-    el.addEventListener("scroll", paint, { passive: true });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    });
+    observer.observe(el);
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+    resize();
+    const controller = new AbortController(),
+      options = { signal: controller.signal };
+    el.addEventListener(
+      "pointerenter",
+      (e) => {
+        hover = e.pointerType === "mouse";
+      },
+      options,
+    );
+    el.addEventListener(
+      "pointerleave",
+      () => {
+        hover = false;
+        start();
+      },
+      options,
+    );
+    el.addEventListener(
+      "focusin",
+      (e) => {
+        focused = true;
+        const card = e.target as HTMLAnchorElement;
+        if (card.matches(":focus-visible")) go.current(cards.indexOf(card));
+      },
+      options,
+    );
+    el.addEventListener(
+      "focusout",
+      () => {
+        focused = false;
+        start();
+      },
+      options,
+    );
+    el.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!e.isPrimary || e.button !== 0) return;
+        target = null;
+        suppressClick.current = false;
+        drag = { id: e.pointerId, x: e.clientX, start: position };
+      },
+      options,
+    );
+    el.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x;
+        if (!suppressClick.current && Math.abs(dx) < 6) return;
+        suppressClick.current = true;
+        if (!el.hasPointerCapture(e.pointerId))
+          el.setPointerCapture(e.pointerId);
+        position = clamp(drag.start - dx / width);
+        draw();
+      },
+      options,
+    );
+    const finish = (e: PointerEvent) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const shift = position - drag.start;
+      if (suppressClick.current)
+        go.current(Math.round(position + Math.sign(shift) * 0.22));
+      drag = null;
+      start();
+    };
+    window.addEventListener("pointerup", finish, options);
+    window.addEventListener("pointercancel", finish, options);
     return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", measure);
-      desktop.removeEventListener("change", measure);
-      el.removeEventListener("scroll", paint);
+      controller.abort();
+      ro.disconnect();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [items]);
+  }, [items, looping, reduced]);
+  const previous = () => go.current(current - 1),
+    next = () => go.current(current + 1);
   return (
-    <section id="Projects" ref={section}>
-      <div className="shelf">
-        <small>03 / Portfolio</small>
-        <div className="galleryHead">
-          <h2>Selected projects</h2>
-          <div className="controls">
-            <span>
-              {String(current + 1).padStart(2, "0")} /{" "}
-              {String(items.length).padStart(2, "0")}
-            </span>
-            <button
-              aria-label="Previous project"
-              disabled={current === 0}
-              onClick={() => go.current(current - 1)}
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              aria-label="Next project"
-              disabled={current === items.length - 1}
-              onClick={() => go.current(current + 1)}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
+    <>
+      <div
+        className="rail"
+        ref={rail}
+        role="region"
+        aria-label="Project gallery"
+        aria-roledescription="carousel"
+        onKeyDown={(e) => {
+          const dir =
+            e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!dir) return;
+          e.preventDefault();
+          const focusedIndex = Array.from(e.currentTarget.children).indexOf(
+            e.target as Element,
+          );
+          const index = wrap(
+            (focusedIndex < 0 ? current : focusedIndex) + dir,
+            items.length,
+          );
+          go.current(index);
+          (rail.current?.children[index] as HTMLElement).focus({
+            preventScroll: true,
+          });
+        }}
+        onClickCapture={(e) => {
+          if (suppressClick.current && e.detail) {
+            e.preventDefault();
+            suppressClick.current = false;
+          }
+        }}
+      >
+        {items.map((i) => (
+          <a
+            key={i}
+            draggable={false}
+            className="project"
+            href={base + "/projects/" + projectIds[i] + "/"}
+          >
+            <Image
+              draggable={false}
+              src={base + "/cover-" + i + ".webp"}
+              width={356}
+              height={476}
+              alt=""
+            />
+            <Plus aria-hidden="true" />
+            <h3>{projects[i][0]}</h3>
+          </a>
+        ))}
+      </div>
+      <div className="controls">
+        <button
+          aria-label="Previous project"
+          disabled={!looping && current === 0}
+          onClick={previous}
+        >
+          <ArrowLeft />
+        </button>
+        {looping && (
+          <button
+            className="autoToggle"
+            aria-label={paused ? "Play carousel" : "Pause carousel"}
+            onClick={() => {
+              pause(!paused);
+              if (paused) go.current(current);
+            }}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+        )}
+        <button
+          aria-label="Next project"
+          disabled={!looping && current === items.length - 1}
+          onClick={next}
+        >
+          <ArrowRight />
+        </button>
+        <span>
+          {String(current + 1).padStart(2, "0")} /{" "}
+          {String(items.length).padStart(2, "0")}
+        </span>
+      </div>
+    </>
+  );
+}
+export default function Work() {
+  const [filter, setFilter] = useState("All");
+  return (
+    <section id="Projects">
+      <small>03 / Portfolio</small>
+      <div className="galleryHead">
+        <h2>Selected projects</h2>
         <div className="row filters">
           {Object.keys(groups).map((f) => (
             <button
               key={f}
-              aria-pressed={f === filter}
-              onClick={() => {
-                if (filter !== f) {
-                  if (section.current!.getBoundingClientRect().top < 91)
-                    moveTo(
-                      section.current!.getBoundingClientRect().top +
-                        scrollY -
-                        92,
-                      true,
-                    );
-                  setCurrent(0);
-                  setFilter(f);
-                }
-              }}
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
             >
               {f}
             </button>
           ))}
         </div>
-        <div
-          className="rail"
-          ref={rail}
-          aria-label="Project gallery"
-          role="region"
-          onKeyDown={(e) => {
-            const d =
-              e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-            if (!d) return;
-            e.preventDefault();
-            const n = current + d;
-            if (n >= 0 && n < items.length) {
-              go.current(n);
-              (rail.current?.children[n] as HTMLElement)?.focus({
-                preventScroll: true,
-              });
-            }
-          }}
-        >
-          {items.map((i, n) => {
-            const [title, , stack] = projects[i];
-            return (
-              <a
-                className="project panel"
-                key={title}
-                href={base + "/projects/" + projectIds[i] + "/"}
-                onFocus={(e) => {
-                  if (
-                    e.currentTarget.matches(":focus-visible") &&
-                    n !== current
-                  )
-                    go.current(n);
-                }}
-              >
-                <Preview i={i} />
-                <h3>
-                  {title}
-                  <ArrowUpRight />
-                </h3>
-                <p>{stack}</p>
-              </a>
-            );
-          })}
-        </div>
-        <div className="galleryDots">
-          {items.map((i, n) => (
-            <button
-              key={i}
-              aria-label={"Show " + projects[i][0]}
-              aria-current={current === n ? "true" : undefined}
-              onClick={() => go.current(n)}
-            />
-          ))}
-        </div>
       </div>
+      <Wheel key={filter} items={groups[filter]} />
     </section>
   );
 }
