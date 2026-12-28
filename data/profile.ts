@@ -46,8 +46,8 @@ export const experience = [
     "I built the review intelligence component for a team project matching Sri Lankan households with maintenance providers.",
   ],
   [
-    "VIHI IT Solutions",
-    "Software Engineer Intern",
+    "VIHI IT Solutions · Dec 2025 – June 2026",
+    "Intern Software Engineer",
     "I implemented role-based access controls for the HR management system and employee time tracking, working with the team to connect internal HR workflows across the frontend and backend.",
   ],
   [

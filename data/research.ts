@@ -13,13 +13,13 @@ export const publications = [
   ["IEEE ICAC 2026", "Author · Accepted full paper · Unpublished", trust],
   [
     "IEEE ICAC 2026",
-    "Co-author · Conference program",
+    "Co-author · Full paper presented for publication",
     hybrid,
     "https://icac.lk/day1/",
     "View program",
   ],
   ["ICCMM 2026", "Author · Published abstract", trust],
-  ["ICCMM 2026", "Co-author · Conference abstract", hybrid],
+  ["ICCMM 2026", "Co-author · Published abstract", hybrid],
 ];
 export const pipeline = [
   [

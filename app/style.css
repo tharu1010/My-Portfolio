@@ -694,13 +694,7 @@ textarea {
   margin: 6px 0 14px;
   font-size: 16px;
 }
-footer {
-  border-top: 1px solid var(--edge);
-  padding: 32px 0;
-  font-size: 13px;
-  color: #685e5c;
-  justify-content: space-between;
-}
+
 section:not(#Home) {
   border-top: 1px solid var(--edge);
   padding: 72px 0;
@@ -729,9 +723,7 @@ h3 svg {
   width: 21px;
   height: 21px;
 }
-footer {
-  justify-content: space-between;
-}
+
 @keyframes shade {
   from {
     opacity: 0;
@@ -1011,5 +1003,101 @@ h1 {
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+.location strong {
+  font-size: clamp(18px, 1.82vw, 28px);
+  margin-bottom: 18px;
+}
+.roleTitle {
+  display: inline-block;
+  color: #201d1e;
+  white-space: nowrap;
+  font-size: 0.91em;
+  animation: roleFade 3.2s ease-in-out both;
+}
+@keyframes roleFade {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(6px);
+  }
+  14%,
+  86% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-5px);
+  }
+}
+footer {
+  display: block;
+  color: white;
+  background: linear-gradient(115deg, #211e20 55%, #491322);
+  border-radius: 32px 32px 0 0;
+  padding: 42px 4% 26px;
+  font-size: 14px;
+}
+.footerTop,
+.footerBottom,
+.footerLinks,
+footer p {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.footerTop {
+  padding-bottom: 30px;
+  border-bottom: 1px solid #fff3;
+}
+.footerTop strong {
+  font-size: 25px;
+}
+footer p {
+  justify-content: start;
+  color: #f1d6dd;
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.footerBottom {
+  margin-top: 25px;
+  color: #efdee3;
+  font-size: 13px;
+}
+footer a:hover {
+  color: #ffb2c7;
+}
+footer .btn:hover {
+  color: var(--wine);
+}
+@media (max-width: 760px) {
+  footer {
+    padding: 28px 20px;
+    border-radius: 22px 22px 0 0;
+  }
+  .footerTop,
+  .footerBottom {
+    flex-direction: column;
+    align-items: start;
+  }
+  .footerLinks {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .roleTitle {
+    font-size: 0.89em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roleTitle {
+    animation: none;
   }
 }

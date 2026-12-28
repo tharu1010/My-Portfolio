@@ -48,6 +48,32 @@ const sections = [
   "Contact",
 ];
 
+const roles = [
+  "Full Stack Developer",
+  "DevOps Engineer",
+  "Software Engineer",
+  "AI/ML Researcher",
+];
+function RoleTitle() {
+  const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(
+      () => setIndex((n) => (n + 1) % roles.length),
+      3200,
+    );
+    return () => window.clearInterval(timer);
+  }, [reduced]);
+  return (
+    <>
+      <span className="sr-only">{roles.join(", ")}</span>
+      <span aria-hidden="true" className="roleTitle" key={index}>
+        {roles[index]}
+      </span>
+    </>
+  );
+}
 function Contact() {
   const [status, set] = useState("");
   return (
@@ -219,7 +245,7 @@ export default function Page() {
             <h1>
               I’m <span>Mihiri Tharushika,</span>
               <br />
-              Software Engineer
+              <RoleTitle />
             </h1>
           </div>
           <div className="hero">
@@ -259,8 +285,8 @@ export default function Page() {
             </div>
             <aside className="location">
               <MapPin />
-              <strong>Sri Lanka</strong>
-              <p>Based in Makandura</p>
+              <strong>Matara, Sri Lanka</strong>
+
               <a href={cv} download>
                 Download CV <Download />
               </a>
@@ -326,7 +352,7 @@ export default function Page() {
               <p>
                 My full-stack projects have taken me from building online stores
                 with Java and MySQL to working with React, Node.js and Spring
-                Boot. As a Software Engineer Intern at VIHI IT Solutions, I
+                Boot. As an Intern Software Engineer at VIHI IT Solutions, I
                 worked on employee time tracking and rules for who could access
                 different parts of an HR system.
               </p>
@@ -341,7 +367,7 @@ export default function Page() {
                 test, ship and maintain the software I build.
               </p>
               <div className="row">
-                <MapPin /> Makandura, Sri Lanka
+                <MapPin /> Matara, Sri Lanka
               </div>
             </article>
           </div>
@@ -454,10 +480,33 @@ export default function Page() {
         </section>
         <Contact />
         <footer>
-          © 2027 Mihiri Tharushika
-          <a href="#Home">
-            Back to top <ArrowUp />
-          </a>
+          <div className="footerTop">
+            <div>
+              <strong>Mihiri Tharushika</strong>
+              <p>
+                <MapPin />
+                Matara, Sri Lanka
+              </p>
+            </div>
+            <div className="footerLinks">
+              <a href="#About">About</a>
+              <a href="#Projects">Projects</a>
+              <a href="#Research">Research</a>
+              <a href="#Contact">Contact</a>
+            </div>
+            <a className="btn" href={cv} download>
+              <Download /> Download CV
+            </a>
+          </div>
+          <div className="footerBottom">
+            <span>© {new Date().getFullYear()} Mihiri Tharushika</span>
+            <div className="row">
+              <Social />
+            </div>
+            <a href="#Home">
+              Back to top <ArrowUp />
+            </a>
+          </div>
         </footer>
       </main>
     </MotionConfig>

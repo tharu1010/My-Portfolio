@@ -4,11 +4,11 @@ import "./style.css";
 import { site, github, linkedin } from "../data/profile";
 export const metadata = {
   metadataBase: new URL(site),
-  title: "Mihiri Tharushika | Software Engineer & AI/ML Researcher",
+  title: "Mihiri Tharushika | Full Stack, DevOps & AI/ML",
   description:
-    "Full-stack software projects, Weda.lk research and publications by Mihiri Tharushika in Sri Lanka.",
+    "Full-stack software projects, Weda.lk research and publications by Mihiri Tharushika in Matara, Sri Lanka.",
   openGraph: {
-    title: "Mihiri Tharushika · Software engineering & AI",
+    title: "Mihiri Tharushika · Software engineering, DevOps & AI",
     images: [site + "mihiri-suit.webp"],
   },
 };
