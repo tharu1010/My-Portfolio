@@ -1,0 +1,92 @@
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import { Vector3, Euler } from "three";
+gsap.registerPlugin(ScrollTrigger);
+export function setup() {
+  const desktop = matchMedia("(pointer:fine)").matches;
+  const lenis = desktop
+    ? new Lenis({
+        autoRaf: true,
+        anchors: { duration: 0.8 },
+        allowNestedScroll: true,
+      })
+    : null;
+  lenis?.on("scroll", ScrollTrigger.update);
+  const ctx = gsap.context(() => {
+    gsap.utils
+      .toArray<HTMLElement>(
+        "section:not(#Home) h2,.timeline article,.skill,footer",
+      )
+      .forEach((el, i) =>
+        gsap.from(el, {
+          y: 20,
+          opacity: 0,
+          delay: el.matches(".skill") ? (i % 4) * 0.06 : 0,
+          duration: 0.52,
+          scrollTrigger: { trigger: el, start: "top 98%", once: true },
+        }),
+      );
+    if (desktop)
+      gsap.to(".scene img", {
+        yPercent: 8,
+        scrollTrigger: {
+          trigger: "#Home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+  });
+  const abort = new AbortController(),
+    opts = { signal: abort.signal };
+  if (desktop) {
+    document
+      .querySelectorAll<HTMLElement>(".actions a,.project,.scene")
+      .forEach((el) => {
+        const scene = el.matches(".scene"),
+          project = el.matches(".project");
+        const target = scene ? ".orbit" : el;
+        el.addEventListener(
+          "pointermove",
+          (e) => {
+            const b = el.getBoundingClientRect(),
+              x = (e.clientX - b.left) / b.width - 0.5,
+              y = (e.clientY - b.top) / b.height - 0.5;
+            const point = new Vector3(0, 0, 80).applyEuler(
+              new Euler(-y * 0.22, x * 0.22, 0),
+            );
+            gsap.to(target, {
+              ...(project
+                ? {
+                    rotationX: -y * 10,
+                    rotationY: x * 10,
+                    transformPerspective: 900,
+                  }
+                : { x: point.x, y: point.y }),
+              duration: 0.4,
+              overwrite: true,
+            });
+          },
+          opts,
+        );
+        el.addEventListener(
+          "pointerleave",
+          () =>
+            gsap.to(target, {
+              rotationX: 0,
+              rotationY: 0,
+              x: 0,
+              y: 0,
+              overwrite: true,
+            }),
+          opts,
+        );
+      });
+  }
+  return () => {
+    abort.abort();
+    ctx.revert();
+    lenis?.destroy();
+  };
+}
