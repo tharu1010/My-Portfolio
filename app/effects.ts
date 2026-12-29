@@ -21,6 +21,14 @@ export function setup() {
       .forEach((el, i) =>
         gsap.from(el, {
           y: 24,
+          ...(el.matches(".timeline article")
+            ? {
+                rotationX: -18,
+                rotationY: 9,
+                transformPerspective: 950,
+                clearProps: "transform",
+              }
+            : {}),
           ease: "power2.out",
           opacity: 0,
           delay: el.matches(".skill,.focusCards a") ? (i % 4) * 0.06 : 0,
@@ -44,10 +52,10 @@ export function setup() {
     opts = { signal: abort.signal };
   if (desktop) {
     document
-      .querySelectorAll<HTMLElement>(".actions a,.scene")
+      .querySelectorAll<HTMLElement>(".actions a,.scene,.timeline article")
       .forEach((el) => {
         const scene = el.matches(".scene"),
-          project = el.matches(".project");
+          project = el.matches(".timeline article");
         const target = scene ? ".orbit" : el;
         el.addEventListener(
           "pointermove",
@@ -67,7 +75,7 @@ export function setup() {
                   }
                 : { x: point.x, y: point.y }),
               duration: 0.4,
-              overwrite: true,
+              overwrite: "auto",
             });
           },
           opts,

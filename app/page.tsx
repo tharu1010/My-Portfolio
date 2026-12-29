@@ -384,7 +384,7 @@ export default function Page() {
                 </h2>
                 <div className="timeline">
                   {items.map(([date, title, body]) =>
-                    date.includes("UniHub.lk") ? (
+                    date.includes("Freelance") ? (
                       <UniHub
                         key={date}
                         date={date}
@@ -396,6 +396,17 @@ export default function Page() {
                         <small>{date}</small>
                         <h3>{title}</h3>
                         <p>{body}</p>
+                        {date.includes("Weda.lk") && (
+                          <a className="wedaLink" href={base + "/projects/6/"}>
+                            <Image
+                              src={base + "/project6.webp"}
+                              width={90}
+                              height={60}
+                              alt=""
+                            />
+                            Explore Weda.lk ↗
+                          </a>
+                        )}
                       </article>
                     ),
                   )}

@@ -228,16 +228,16 @@ h1 span {
   max-width: none;
   left: 50%;
   translate: -50%;
-  top: -16%;
+  top: -12%;
   pointer-events: none;
   z-index: 1;
 }
 .orbit {
   position: absolute;
-  bottom: -59%;
+  top: 15%;
   left: 50%;
   translate: -50%;
-  width: 98%;
+  width: min(84%, 70svh);
   aspect-ratio: 1;
   border-radius: 100%;
   background: linear-gradient(130deg, #ad2348, #770d25 62%, #490918);
@@ -809,8 +809,8 @@ h1 {
     width: 103%;
   }
   .orbit {
-    top: 34%;
-    width: 100%;
+    top: 30%;
+    width: 88%;
   }
   .swirl {
     bottom: 21%;
@@ -1266,4 +1266,96 @@ section#Projects {
 }
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+.timeline article {
+  transform-style: preserve-3d;
+  background: linear-gradient(115deg, white 60%, #fff1f3);
+  box-shadow: 0 8px 28px #63152b0a;
+  transition:
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+.timeline article:is(:hover, :focus-within) {
+  box-shadow: 0 18px 36px -12px #63152b40;
+}
+.uniCard h4 {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--wine);
+}
+.uniStrip {
+  pointer-events: none;
+}
+.uniStrip img,
+.wedaLink img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 5px 12px #28081324;
+}
+.wedaLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--wine);
+  font-weight: 750;
+  font-size: 14px;
+}
+.wedaLink img {
+  width: min(34%, 90px);
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation:
+      shade 0.8s ease-out backwards,
+      breathe 6s ease-in-out infinite alternate;
+  }
+  @keyframes breathe {
+    to {
+      scale: 0.96;
+      filter: brightness(1.16);
+    }
+  }
+  .spark {
+    animation: glint 3s ease-in-out infinite alternate;
+  }
+  @keyframes glint {
+    to {
+      rotate: -8deg;
+      scale: 1.16;
+    }
+  }
+  .swirl path {
+    stroke-dasharray: 350;
+    animation: draw 1.5s 0.35s ease-out backwards;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 350;
+    }
+  }
+  .uniCard:is(:hover, :focus-within) .uniStrip img:first-child {
+    transform: translate(-5px, -5px) rotate(-13deg);
+  }
+  .uniCard:is(:hover, :focus-within) .uniStrip img:nth-child(2) {
+    transform: translateY(-10px) scale(1.12);
+  }
+  .uniCard:is(:hover, :focus-within) .uniStrip img:last-child {
+    transform: translate(5px, -5px) rotate(13deg);
+  }
+  article:is(:hover, :focus-within) .wedaLink img {
+    transform: translateZ(26px) rotate(-5deg) scale(1.1);
+  }
+  .uniGallery[open] {
+    animation: unfold 0.45s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: perspective(950px) rotateX(-14deg) scale(0.9);
+    }
+  }
 }

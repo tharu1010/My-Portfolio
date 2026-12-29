@@ -46,6 +46,11 @@ export default function UniHub({
           </button>
         </h3>
         <p>{body}</p>
+        <h4>UniHub.lk · November 2026 – Present</h4>
+        <p>
+          I manage UniHub’s social channels and design posts about tutoring,
+          study resources and housing.
+        </p>
         <div className="uniStrip">
           <div>
             {posts.slice(0, 3).map(([d]) => (

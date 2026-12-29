@@ -40,9 +40,9 @@ export const education = [
 ];
 export const experience = [
   [
-    "UniHub.lk · November 2026 – Present",
-    "Social Media Handler",
-    "I manage UniHub.lk’s social media and create posts about study resources, tutoring and student accommodation.",
+    "Freelance · Since 2023",
+    "Social Media Management",
+    "I create content and track engagement across Instagram, LinkedIn and Facebook.",
   ],
   [
     "2026 · Weda.lk",
@@ -53,11 +53,6 @@ export const experience = [
     "VIHI IT Solutions · Dec 2025 – June 2026",
     "Intern Software Engineer",
     "I worked on a restaurant point-of-sale (POS) system and designed a customizable portfolio that people can adapt to showcase their own work.",
-  ],
-  [
-    "From 2023 · Freelance",
-    "Social Media Handler",
-    "I created content and tracked audience engagement on Instagram, LinkedIn and Facebook.",
   ],
 ];
 export const certificates = [
