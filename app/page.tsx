@@ -222,8 +222,12 @@ export default function Page() {
             </a>
           ))}
         </nav>
-        <a className="btn" download href={cv}>
-          <Download /> Download CV
+        <a
+          className="btn primary"
+          href="#Contact"
+          onClick={() => toggle(false)}
+        >
+          Let’s talk <ArrowUpRight />
         </a>
         <button
           className="menu"
@@ -243,61 +247,82 @@ export default function Page() {
       <main>
         <section id="Home">
           <div className="intro">
-            <span className="hello">
-              Hello!
-              <svg aria-hidden="true" viewBox="0 0 40 40">
-                <path d="M5 20 Q7 13 7 4 M13 23 L27 7 M19 31 L36 25" />
-              </svg>
-            </span>
-            <h1>
-              I’m <span>Mihiri Tharushika,</span>
-              <br />
+            <div className="specialty">
               <RoleTitle />
-            </h1>
-          </div>
-          <div className="hero">
-            <aside className="note">
-              <b aria-hidden="true">“</b>
-              <p>
-                I build full-stack applications and research how AI can help
-                people make better decisions.
-              </p>
-              <div className="row social">
-                <Social />
-              </div>
-            </aside>
-            <div className="scene">
-              <div className="orbit" />
-              <Image
-                priority
-                width={920}
-                height={1227}
-                src={base + "/mihiri-suit.webp"}
-                alt="Mihiri Tharushika in a brown suit"
-              />
-              <svg className="spark" viewBox="0 0 82 88" aria-hidden="true">
-                <path d="M33 4Q31 34 6 39Q31 42 33 72Q38 43 60 40Q37 36 33 4ZM62 5Q61 18 52 21Q61 23 62 36Q65 23 74 21Q64 18 62 5Z" />
-              </svg>
-              <svg className="swirl" viewBox="0 0 120 90" aria-hidden="true">
-                <path d="M6 5C0 51 51 62 55 33C58 13 11 27 37 60Q58 83 105 66M91 58L108 65L96 81" />
-              </svg>
-              <div className="row actions">
-                <a className="btn primary" href="#Projects">
-                  Portfolio <ArrowUpRight />
-                </a>
-                <a className="btn" href="#Contact">
-                  Hire Me
-                </a>
-              </div>
             </div>
-            <aside className="location">
-              <MapPin />
-              <strong>Matara, Sri Lanka</strong>
-
-              <a href={cv} download>
+            <h1>
+              Mihiri
+              <br />
+              <span>Tharushika</span>
+            </h1>
+            <p>
+              I build full-stack applications and use machine learning to help
+              people make better decisions.
+            </p>
+            <div className="row actions">
+              <a className="btn primary" href="#Projects">
+                View projects <ArrowUpRight />
+              </a>
+              <a className="btn" href={cv} download>
                 Download CV <Download />
               </a>
-            </aside>
+            </div>
+            <div className="row social">
+              <Social />
+            </div>
+          </div>
+          <div className="scene">
+            <div className="orbit" aria-hidden="true" />
+            <Image
+              priority
+              width={920}
+              height={1227}
+              src={base + "/mihiri-suit.webp"}
+              alt="Mihiri Tharushika in a brown suit"
+            />
+            <CodeXml className="codeMark" aria-hidden="true" />
+          </div>
+        </section>
+        <section id="About">
+          <small>01 / About me</small>
+          <div className="bio">
+            <div className="workPhoto">
+              <Image
+                src={base + "/mihiri-laptop.webp"}
+                width={1672}
+                height={941}
+                alt="Mihiri working at her laptop"
+              />
+            </div>
+            <article>
+              <h2>Behind the code</h2>
+              <p>
+                I’m Mihiri Tharushika, an Information Technology undergraduate
+                at SLIIT in Sri Lanka. I enjoy tracing a problem from the first
+                screen someone sees to the API and database behind it.
+              </p>
+              <p>
+                My full-stack projects have taken me from building online stores
+                with Java and MySQL to working with React, Node.js and Spring
+                Boot. During my software engineering internship at VIHI IT
+                Solutions, I worked on a restaurant POS system. I also designed
+                a portfolio template so people could introduce themselves and
+                showcase their projects without starting from a blank page.
+              </p>
+              <p>
+                My interest in natural language processing started with a
+                question about trust. What does a five-star rating miss when a
+                customer praises the work but says the technician arrived late?
+                For Weda.lk, I trained a model to distinguish those opinions.
+              </p>
+              <p>
+                I’m now exploring DevOps and cloud engineering to learn how to
+                test, ship and maintain the software I build.
+              </p>
+              <div className="row">
+                <MapPin /> Matara, Sri Lanka
+              </div>
+            </article>
           </div>
         </section>
         <div className="focus">
@@ -333,46 +358,6 @@ export default function Page() {
             ))}
           </div>
         </div>
-        <section id="About">
-          <small>01 / About me</small>
-          <div className="bio">
-            <Image
-              src={base + "/mihiri-suit.webp"}
-              width={920}
-              height={1227}
-              alt="Mihiri Tharushika"
-            />
-            <article>
-              <h2>Behind the code</h2>
-              <p>
-                I’m Mihiri Tharushika, an Information Technology undergraduate
-                at SLIIT in Sri Lanka. I enjoy tracing a problem from the first
-                screen someone sees to the API and database behind it.
-              </p>
-              <p>
-                My full-stack projects have taken me from building online stores
-                with Java and MySQL to working with React, Node.js and Spring
-                Boot. During my software engineering internship at VIHI IT
-                Solutions, I worked on a restaurant POS system. I also designed
-                a portfolio template so people could introduce themselves and
-                showcase their projects without starting from a blank page.
-              </p>
-              <p>
-                My interest in natural language processing started with a
-                question about trust. What does a five-star rating miss when a
-                customer praises the work but says the technician arrived late?
-                For Weda.lk, I trained a model to distinguish those opinions.
-              </p>
-              <p>
-                I’m now exploring DevOps and cloud engineering to learn how to
-                test, ship and maintain the software I build.
-              </p>
-              <div className="row">
-                <MapPin /> Matara, Sri Lanka
-              </div>
-            </article>
-          </div>
-        </section>
         <section id="Experience">
           <small>02 / Journey</small>
           <div className="columns">
