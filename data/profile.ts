@@ -55,11 +55,13 @@ export const experience = [
     "I worked on a restaurant point-of-sale (POS) system and designed a customizable portfolio that people can adapt to showcase their own work.",
   ],
 ];
+const reviewTitle =
+  "Trust-Aware Review Intelligence for Reliable Service Provider Ranking Using Multi-Task Aspect-Based Sentiment Analysis";
 export const certificates = [
   ["Prompt Engineer", "DataCamp", "Prompt engineering course"],
   ["React for Beginners", "Frontend development", "Introductory React course"],
   [
-    "Trust-Aware Review Intelligence for Reliable Service Provider Ranking Using Multi-Task Aspect-Based Sentiment Analysis",
+    reviewTitle,
     "IEEE ICAC 2026 · Accepted paper",
     "Author · Accepted at the IEEE International Conference on Advancements in Computing. Unpublished.",
   ],
@@ -67,5 +69,11 @@ export const certificates = [
     "Hybrid Recommendation Framework for Intelligent Service Provider Matching",
     "IEEE ICAC 2026 · Full paper",
     "Co-author · Presented for publication at the IEEE International Conference on Advancements in Computing.",
+  ],
+  [
+    reviewTitle,
+    "ICCMM 2026 · Abstract accepted",
+    "I presented this paper at the International Conference on Computational and Mathematical Modelling, held at the University of Colombo from 12 to 14 November 2026.",
+    "/ICCMM-2026-456.pdf",
   ],
 ] as const;

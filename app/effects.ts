@@ -23,8 +23,8 @@ export function setup() {
           y: 24,
           ...(el.matches(".timeline article")
             ? {
-                rotationX: -18,
-                rotationY: 9,
+                rotationX: () => (innerWidth <= 760 ? -9 : -18),
+                rotationY: () => (innerWidth <= 760 ? 4 : 9),
                 transformPerspective: 950,
                 clearProps: "transform",
               }
@@ -33,7 +33,12 @@ export function setup() {
           opacity: 0,
           delay: el.matches(".skill,.focusCards a") ? (i % 4) * 0.06 : 0,
           duration: 0.82,
-          scrollTrigger: { trigger: el, start: "top 98%", once: true },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 98%",
+            once: true,
+            invalidateOnRefresh: el.matches(".timeline article"),
+          },
         }),
       );
     if (desktop)
@@ -52,11 +57,9 @@ export function setup() {
     opts = { signal: abort.signal };
   if (desktop) {
     document
-      .querySelectorAll<HTMLElement>(".actions a,.scene,.timeline article")
+      .querySelectorAll<HTMLElement>(".actions a,.timeline article")
       .forEach((el) => {
-        const scene = el.matches(".scene"),
-          project = el.matches(".timeline article");
-        const target = scene ? ".orbit" : el;
+        const project = el.matches(".timeline article");
         el.addEventListener(
           "pointermove",
           (e) => {
@@ -66,7 +69,7 @@ export function setup() {
             const point = new Vector3(0, 0, 80).applyEuler(
               new Euler(-y * 0.22, x * 0.22, 0),
             );
-            gsap.to(target, {
+            gsap.to(el, {
               ...(project
                 ? {
                     rotationX: -y * 10,
@@ -83,7 +86,7 @@ export function setup() {
         el.addEventListener(
           "pointerleave",
           () =>
-            gsap.to(target, {
+            gsap.to(el, {
               rotationX: 0,
               rotationY: 0,
               x: 0,

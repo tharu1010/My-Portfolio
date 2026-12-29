@@ -17,7 +17,10 @@ import {
   Wrench,
   Copy,
   MapPin,
+  Mail,
   ArrowUp,
+  Cloud,
+  Infinity as Pipeline,
   GraduationCap,
   BriefcaseBusiness,
   Send,
@@ -36,9 +39,46 @@ import {
   exploring,
 } from "../data/profile";
 
+import DevOpsRibbon from "./DevOpsRibbon";
 import UniHub from "./UniHub";
 import Work from "./Work";
 import "lenis/dist/lenis.css";
+
+import {
+  SiReact,
+  SiJavascript,
+  SiMongodb,
+  SiHtml5,
+  SiCss3,
+  SiNodedotjs,
+  SiPhp,
+  SiMysql,
+  SiSpringboot,
+  SiLinux,
+  SiDocker,
+  SiKubernetes,
+} from "react-icons/si";
+
+const tech = [
+  ["React", SiReact, "#61dafb"],
+  ["JavaScript", SiJavascript, "#f7df1e"],
+  ["MongoDB", SiMongodb, "#55ce68"],
+  ["HTML5", SiHtml5, "#ff7147"],
+  ["CSS3", SiCss3, "#54afff"],
+  ["Node.js", SiNodedotjs, "#8acc57"],
+  ["PHP", SiPhp, "#abaefa"],
+  ["MySQL", SiMysql, "#68c3eb"],
+  ["Spring Boot", SiSpringboot, "#82c855"],
+] as const;
+const learningIcons = [SiLinux, SiDocker, Pipeline, SiKubernetes, Cloud];
+const learning = exploring.map(
+  (name, i) =>
+    [
+      name,
+      learningIcons[i],
+      ["#f6ca43", "#50adff", "#ff94ac", "#709cff", "#76ddfa"][i],
+    ] as const,
+);
 const sections = [
   "Home",
   "About",
@@ -101,9 +141,6 @@ function Contact() {
           <div role="status">{status}</div>
           <div className="row">
             <Social />
-            <a href={cv} download>
-              Download CV ↓
-            </a>
           </div>
         </div>
         <form
@@ -222,12 +259,8 @@ export default function Page() {
             </a>
           ))}
         </nav>
-        <a
-          className="btn primary"
-          href="#Contact"
-          onClick={() => toggle(false)}
-        >
-          Let’s talk <ArrowUpRight />
+        <a className="btn" download href={cv}>
+          <Download /> Download CV
         </a>
         <button
           className="menu"
@@ -247,42 +280,100 @@ export default function Page() {
       <main>
         <section id="Home">
           <div className="intro">
-            <div className="specialty">
-              <RoleTitle />
-            </div>
+            <span className="hello">
+              Hello!
+              <svg aria-hidden="true" viewBox="0 0 40 40">
+                <path d="M5 20 Q7 13 7 4 M13 23 L27 7 M19 31 L36 25" />
+              </svg>
+            </span>
             <h1>
-              Mihiri
+              I’m <span>Mihiri Tharushika,</span>
               <br />
-              <span>Tharushika</span>
+              <RoleTitle />
             </h1>
-            <p>
-              I build full-stack applications and use machine learning to help
-              people make better decisions.
-            </p>
-            <div className="row actions">
-              <a className="btn primary" href="#Projects">
-                View projects <ArrowUpRight />
-              </a>
-              <a className="btn" href={cv} download>
-                Download CV <Download />
-              </a>
-            </div>
-            <div className="row social">
-              <Social />
-            </div>
           </div>
-          <div className="scene">
-            <div className="orbit" aria-hidden="true" />
-            <Image
-              priority
-              width={920}
-              height={1227}
-              src={base + "/mihiri-suit.webp"}
-              alt="Mihiri Tharushika in a brown suit"
-            />
-            <CodeXml className="codeMark" aria-hidden="true" />
+          <div className="hero">
+            <aside className="note">
+              <b aria-hidden="true">“</b>
+              <p>
+                {[
+                  "Turning ideas into intelligent solutions through",
+                  "code, automation, and innovation.",
+                ].map((phrase, group) => (
+                  <span key={phrase}>
+                    {group === 1 && " "}
+                    {phrase.split(" ").map((word, i) => (
+                      <span key={word}>
+                        {i > 0 && " "}
+                        <span
+                          className="quoteWord"
+                          style={{
+                            animationDelay: 500 + (group * 6 + i) * 85 + "ms",
+                          }}
+                        >
+                          {word}
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </p>
+            </aside>
+            <div className="scene">
+              <div className="orbit" />
+              <Image
+                priority
+                width={920}
+                height={1227}
+                src={base + "/mihiri-suit.webp"}
+                alt="Mihiri Tharushika in a brown suit"
+              />
+
+              <div className="row actions">
+                <a className="btn primary" href="#Projects">
+                  Portfolio <ArrowUpRight />
+                </a>
+                <a className="btn" href="#Contact">
+                  Hire Me
+                </a>
+              </div>
+            </div>
+            <DevOpsRibbon />
           </div>
         </section>
+        <div className="focus">
+          <div className="focusTop">
+            <h2>
+              What I <span>do</span>
+            </h2>
+            <p>From the interface to the models behind it.</p>
+          </div>
+          <div className="focusCards">
+            {[
+              "Full-stack development",
+              "AI & ML development",
+              "Frontend development",
+            ].map((title, i) => (
+              <a key={title} href={base + "/projects/" + [1, 6, 4][i] + "/"}>
+                <h3>
+                  {title}
+                  <ArrowUpRight />
+                </h3>
+                <div>
+                  <Image
+                    src={base + "/project" + [1, 6, 4][i] + ".webp"}
+                    alt=""
+                    width={623}
+                    height={414}
+                  />
+                  <small>
+                    {i === 1 ? "Weda.lk research site" : "Concept preview"}
+                  </small>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
         <section id="About">
           <small>01 / About me</small>
           <div className="bio">
@@ -325,39 +416,6 @@ export default function Page() {
             </article>
           </div>
         </section>
-        <div className="focus">
-          <div className="focusTop">
-            <h2>
-              What I <span>do</span>
-            </h2>
-            <p>From the interface to the models behind it.</p>
-          </div>
-          <div className="focusCards">
-            {[
-              "Full-stack development",
-              "AI & ML development",
-              "Frontend development",
-            ].map((title, i) => (
-              <a key={title} href={base + "/projects/" + [1, 6, 4][i] + "/"}>
-                <h3>
-                  {title}
-                  <ArrowUpRight />
-                </h3>
-                <div>
-                  <Image
-                    src={base + "/project" + [1, 6, 4][i] + ".webp"}
-                    alt=""
-                    width={623}
-                    height={414}
-                  />
-                  <small>
-                    {i === 1 ? "Weda.lk research site" : "Concept preview"}
-                  </small>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
         <section id="Experience">
           <small>02 / Journey</small>
           <div className="columns">
@@ -411,7 +469,7 @@ export default function Page() {
             {certificates.map(([title, issuer], i) => (
               <button
                 className="panel"
-                key={title}
+                key={issuer + title}
                 onClick={() => {
                   select(i);
                   dialog.current?.showModal();
@@ -436,57 +494,130 @@ export default function Page() {
             <small>{certificates[cert][1]}</small>
             <h3>{certificates[cert][0]}</h3>
             <p>{certificates[cert][2]}</p>
-            <a className="btn" href={cv}>
-              View CV record ↗
-            </a>
+            {certificates[cert][3] && (
+              <a
+                className="btn primary"
+                href={base + certificates[cert][3]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View presentation certificate (PDF) <ArrowUpRight />
+              </a>
+            )}
           </dialog>
         </section>
         <Work />
 
         <section id="Skills">
-          <small>04 / Skills</small>
-          <h2>Technical toolkit</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map(([title, list], i) => {
-              const Icon = [
-                CodeXml,
-                Monitor,
-                Server,
-                Database,
-                BrainCircuit,
-                Atom,
-                Smartphone,
-                Wrench,
-              ][i];
-              return (
-                <article className="panel skill" key={title}>
-                  <Icon />
-                  <h3>{title}</h3>
-                  <p>{list}</p>
-                </article>
-              );
-            })}
-          </div>
-          <h2>Currently exploring</h2>
-          <div className="row">
-            {exploring.map((s) => (
-              <span className="tag" key={s}>
-                {s}
-              </span>
+          <div className="techBoard">
+            <small>04 / Skills</small>
+            {[tech, learning].map((group, index) => (
+              <div key={index} className="techGroup">
+                <h2>
+                  {index ? "Currently exploring" : "Technologies I work with"}
+                </h2>
+                <div className="techGrid">
+                  {group.map(([name, Icon, color], i) => (
+                    <div className="techItem" key={name}>
+                      <Icon color={color} aria-hidden="true" />
+                      <div>
+                        <div className="techName">{name}</div>
+                        <div className="track" aria-hidden="true">
+                          <motion.div
+                            initial={{ scaleX: reduced ? 1 : 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{
+                              duration: reduced ? 0 : 0.85,
+                              delay: reduced ? 0 : i * 0.055,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
+          <details className="toolkit">
+            <summary>Full technical toolkit</summary>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {skills.map(([title, list], i) => {
+                const Icon = [
+                  CodeXml,
+                  Monitor,
+                  Server,
+                  Database,
+                  BrainCircuit,
+                  Atom,
+                  Smartphone,
+                  Wrench,
+                ][i];
+                return (
+                  <article className="panel skill" key={title}>
+                    <Icon />
+                    <h3>{title}</h3>
+                    <p>{list}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </details>
         </section>
         <Contact />
         <footer>
-          <div className="row">
-            <Social />
+          <div className="footGrid">
+            <div className="signature">
+              <a href="#Home">
+                <Image width={60} height={42} alt="" src={base + "/mt.svg"} />{" "}
+                Mihiri Tharushika
+              </a>
+              <p>
+                Full-stack development and applied machine learning in Matara,
+                Sri Lanka.
+              </p>
+            </div>
+            <div role="navigation" aria-label="Footer">
+              <strong>Quick links</strong>
+              {sections.map((section) => (
+                <a key={section} href={"#" + section}>
+                  {section}
+                </a>
+              ))}
+            </div>
+            <div>
+              <strong>Services</strong>
+              <a href={base + "/projects/1/"}>Full-stack development</a>
+              <a href={base + "/projects/6/"}>AI &amp; machine learning</a>
+              <a href={base + "/projects/4/"}>Frontend development</a>
+              <a href="#Experience">Social media management</a>
+            </div>
+            <div>
+              <strong>Contact info</strong>
+              <a href={"mailto:" + mail}>
+                <Mail />
+                {mail}
+              </a>
+              <span>
+                <MapPin />
+                Matara, Sri Lanka
+              </span>
+              <a className="reach" href="#Contact">
+                Get in touch <ArrowUpRight />
+              </a>
+            </div>
           </div>
-          <a href={cv} download>
-            <Download /> Download CV
-          </a>
-          <a href="#Home" aria-label="Back to top">
-            <ArrowUp />
-          </a>
+          <div className="footEnd">
+            <span>
+              © {new Date().getFullYear()} Mihiri Tharushika. All rights
+              reserved.
+            </span>
+            <span>Designed &amp; developed by Mihiri Tharushika</span>
+            <a href="#Home" aria-label="Back to top">
+              <ArrowUp />
+            </a>
+          </div>
         </footer>
       </main>
     </MotionConfig>
