@@ -91,13 +91,14 @@ header a:hover,
 .logo {
   flex: none;
   justify-content: center;
-  background: #fffcf8;
+  background: #000;
   border-radius: 40px;
   width: 79px;
   height: 46px;
   margin-right: 18px;
 }
 .logo img {
+  filter: brightness(1.65) drop-shadow(0 0 1px #ffe5eeaa);
   width: 58px;
   height: auto;
 }
@@ -939,61 +940,35 @@ h1 {
   }
 }
 footer {
-  display: block;
+  padding: 17px 4%;
+  background: linear-gradient(110deg, #211e20, #431522);
+  border-radius: 19px 19px 0 0;
   color: white;
-  background: linear-gradient(115deg, #211e20 55%, #491322);
-  border-radius: 32px 32px 0 0;
-  padding: 42px 4% 26px;
-  font-size: 14px;
-}
-.footerTop,
-.footerBottom,
-.footerLinks,
-footer p {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
   justify-content: space-between;
-}
-.footerTop {
-  padding-bottom: 30px;
-  border-bottom: 1px solid #fff3;
-}
-.footerTop strong {
-  font-size: 25px;
-}
-footer p {
-  justify-content: start;
-  color: #f1d6dd;
-  gap: 7px;
-  margin: 10px 0 0;
   font-size: 14px;
-}
-.footerBottom {
-  margin-top: 25px;
-  color: #efdee3;
-  font-size: 13px;
 }
 footer a:hover {
   color: #ffb2c7;
 }
-footer .btn:hover {
-  color: var(--wine);
+footer .row {
+  font-size: inherit;
+}
+footer a {
+  white-space: nowrap;
+}
+footer a:last-child {
+  min-height: 32px;
 }
 @media (max-width: 760px) {
   footer {
-    padding: 28px 20px;
-    border-radius: 22px 22px 0 0;
+    padding: 10px;
+    font-size: 12px;
   }
-  .footerTop,
-  .footerBottom {
-    flex-direction: column;
-    align-items: start;
+  footer .row {
+    gap: 10px;
   }
-  .footerLinks {
-    gap: 12px;
-    font-size: 13px;
+  footer .row svg {
+    display: none;
   }
   .roleTitle {
     font-size: 0.89em;
@@ -1197,4 +1172,98 @@ section#Projects {
   .controls .autoToggle {
     display: none;
   }
+}
+
+.uniCard {
+  position: relative;
+}
+.uniOpen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+.uniOpen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 19px;
+}
+.uniCard .uni {
+  position: relative;
+  z-index: 1;
+}
+.uniStrip,
+.uniStrip > div,
+.uniBar,
+.uniThumbs {
+  display: flex;
+  align-items: center;
+}
+.uniStrip {
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--wine);
+  font-weight: 700;
+}
+.uniStrip img {
+  width: 45px;
+  border: 2px solid white;
+  border-radius: 10px;
+  box-shadow: 0 3px 9px #0002;
+}
+.uniStrip img + img {
+  margin-left: -10px;
+}
+.uniGallery {
+  width: min(94vw, calc(100dvh - 172px), 700px);
+  min-width: min(94vw, 350px);
+  max-height: 96dvh;
+  overflow: auto;
+  padding: 12px;
+  overscroll-behavior: contain;
+}
+.uniBar {
+  justify-content: space-between;
+  gap: 8px;
+  text-align: center;
+  font-size: 14px;
+  padding: 6px 0;
+}
+.uniBar button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: #efe5e5;
+  color: var(--wine);
+}
+.uniPoster {
+  width: 100%;
+  border-radius: 12px;
+  touch-action: pan-y pinch-zoom;
+  animation: shade 0.4s ease-out;
+}
+.uniThumbs {
+  gap: 5px;
+  justify-content: center;
+}
+.uniThumbs button {
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  max-width: 62px;
+}
+.uniThumbs button[aria-pressed="true"] {
+  border-color: var(--wine);
+}
+.uniGallery strong {
+  font-size: 17px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
 }

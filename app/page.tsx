@@ -36,6 +36,7 @@ import {
   exploring,
 } from "../data/profile";
 
+import UniHub from "./UniHub";
 import Work from "./Work";
 import "lenis/dist/lenis.css";
 const sections = [
@@ -382,18 +383,22 @@ export default function Page() {
                   {i ? "Education" : "Work experience"}
                 </h2>
                 <div className="timeline">
-                  {items.map(([date, title, body]) => (
-                    <article key={title} className="panel">
-                      <small>{date}</small>
-                      {date.includes("UniHub.lk") && (
-                        <a className="uni" href="https://www.unihub.lk/">
-                          www.unihub.lk ↗
-                        </a>
-                      )}
-                      <h3>{title}</h3>
-                      <p>{body}</p>
-                    </article>
-                  ))}
+                  {items.map(([date, title, body]) =>
+                    date.includes("UniHub.lk") ? (
+                      <UniHub
+                        key={date}
+                        date={date}
+                        title={title}
+                        body={body}
+                      />
+                    ) : (
+                      <article key={date} className="panel">
+                        <small>{date}</small>
+                        <h3>{title}</h3>
+                        <p>{body}</p>
+                      </article>
+                    ),
+                  )}
                 </div>
                 {i === 1 && (
                   <article className="panel">
@@ -434,9 +439,7 @@ export default function Page() {
             </button>
             <small>{certificates[cert][1]}</small>
             <h3>{certificates[cert][0]}</h3>
-            <p>
-              {["Prompt engineering course", "Introductory React course"][cert]}
-            </p>
+            <p>{certificates[cert][2]}</p>
             <a className="btn" href={cv}>
               View CV record ↗
             </a>
@@ -479,33 +482,15 @@ export default function Page() {
         </section>
         <Contact />
         <footer>
-          <div className="footerTop">
-            <div>
-              <strong>Mihiri Tharushika</strong>
-              <p>
-                <MapPin />
-                Matara, Sri Lanka
-              </p>
-            </div>
-            <div className="footerLinks">
-              <a href="#About">About</a>
-              <a href="#Projects">Projects</a>
-              <a href="#Skills">Skills</a>
-              <a href="#Contact">Contact</a>
-            </div>
-            <a className="btn" href={cv} download>
-              <Download /> Download CV
-            </a>
+          <div className="row">
+            <Social />
           </div>
-          <div className="footerBottom">
-            <span>© {new Date().getFullYear()} Mihiri Tharushika</span>
-            <div className="row">
-              <Social />
-            </div>
-            <a href="#Home">
-              Back to top <ArrowUp />
-            </a>
-          </div>
+          <a href={cv} download>
+            <Download /> Download CV
+          </a>
+          <a href="#Home" aria-label="Back to top">
+            <ArrowUp />
+          </a>
         </footer>
       </main>
     </MotionConfig>

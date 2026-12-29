@@ -40,9 +40,9 @@ export const education = [
 ];
 export const experience = [
   [
-    "UniHub.lk · Present",
+    "UniHub.lk · November 2026 – Present",
     "Social Media Handler",
-    "I manage the social media accounts for UniHub.lk.",
+    "I manage UniHub.lk’s social media and create posts about study resources, tutoring and student accommodation.",
   ],
   [
     "2026 · Weda.lk",
@@ -61,6 +61,16 @@ export const experience = [
   ],
 ];
 export const certificates = [
-  ["Prompt Engineer", "DataCamp"],
-  ["React for Beginners", "Frontend development"],
-];
+  ["Prompt Engineer", "DataCamp", "Prompt engineering course"],
+  ["React for Beginners", "Frontend development", "Introductory React course"],
+  [
+    "Trust-Aware Review Intelligence for Reliable Service Provider Ranking Using Multi-Task Aspect-Based Sentiment Analysis",
+    "IEEE ICAC 2026 · Accepted paper",
+    "Author · Accepted at the IEEE International Conference on Advancements in Computing. Unpublished.",
+  ],
+  [
+    "Hybrid Recommendation Framework for Intelligent Service Provider Matching",
+    "IEEE ICAC 2026 · Full paper",
+    "Co-author · Presented for publication at the IEEE International Conference on Advancements in Computing.",
+  ],
+] as const;

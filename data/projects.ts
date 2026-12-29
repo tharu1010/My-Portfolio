@@ -1,5 +1,5 @@
 export const researchTitle =
-  "AI/ML Driven Maintenance Service Provider Platform";
+  "Weda.lk · AI/ML Driven Maintenance Service Provider Platform";
 export const researchRepo = "https://github.com/IT22371836/RP26-IT-072";
 // Preserve public case-study paths after retiring project 7.
 export const projectIds = [0, 1, 2, 3, 4, 5, 6, 8, 9] as const;
@@ -56,7 +56,7 @@ export const projects = [
     researchTitle,
     researchRepo,
     "Machine learning · NLP · Bi-LSTM",
-    "Weda.lk is an intelligent matching platform for maintenance services in Sri Lanka.",
+    "Weda.lk helps households in Sri Lanka find maintenance professionals by combining service needs, availability, provider skills and customer reviews.",
     "Contextual matching|Credibility checks|Explainable rankings",
     "#987aff",
   ],

@@ -49,11 +49,15 @@ export default async function Case({
               ))}
             </div>
             {i === 6 && (
-              <p>
-                I developed the review intelligence module, combining
-                aspect-based sentiment analysis with credibility checks for
-                provider ranking.
-              </p>
+              <>
+                <h3>My contribution</h3>
+                <p>
+                  I built the review intelligence module. A multi-task Bi-LSTM
+                  with attention evaluates quality, punctuality, communication
+                  and professionalism separately. An Isolation Forest flags
+                  unusual review patterns to help rank providers.
+                </p>
+              </>
             )}
             <Repo i={i} />
           </div>
